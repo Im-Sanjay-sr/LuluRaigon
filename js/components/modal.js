@@ -49,29 +49,6 @@ class ModalManager {
 
     this.open('confirmModal');
   }
-
-  openLightbox(imgUrl, title = 'Photo Preview') {
-    const modal = document.getElementById('lightboxModal');
-    if (!modal) return;
-
-    const img = document.getElementById('lightboxImage');
-    const titleEl = document.getElementById('lightboxTitle');
-    const downloadBtn = document.getElementById('lightboxDownloadBtn');
-
-    if (img) img.src = imgUrl;
-    if (titleEl) titleEl.textContent = title;
-
-    if (downloadBtn) {
-      downloadBtn.onclick = () => {
-        const a = document.createElement('a');
-        a.href = imgUrl;
-        a.download = title.replace(/[^a-z0-9]/gi, '_').toLowerCase() + '.jpg';
-        a.click();
-      };
-    }
-
-    this.open('lightboxModal');
-  }
 }
 
 window.RaigonModal = new ModalManager();

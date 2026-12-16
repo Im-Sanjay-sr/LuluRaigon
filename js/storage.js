@@ -1,221 +1,187 @@
 /* ==========================================================================
-   Raigon Arts Management System - Data Storage Layer (LocalStorage CRUD)
+   Raigon Arts Management System - Lulu Mall Store Reports Storage Layer
    ========================================================================== */
 
 const STORAGE_KEYS = {
-  CUSTOMERS: 'raigon_arts_customers',
-  FRAME_SIZES: 'raigon_arts_frame_sizes',
-  SETTINGS: 'raigon_arts_settings',
+  STORES: 'raigon_lulu_store_reports',
   AUTH: 'raigon_arts_auth',
   LOGO: 'raigon_arts_brand_logo'
 };
 
-// Initial Seed Data
-const INITIAL_FRAME_SIZES = [
-  { id: 'FS-01', name: '4 × 6 inch', width: 4, height: 6, unit: 'inch', category: 'Standard Photo', usageCount: 142, status: 'Active' },
-  { id: 'FS-02', name: '5 × 7 inch', width: 5, height: 7, unit: 'inch', category: 'Standard Photo', usageCount: 98, status: 'Active' },
-  { id: 'FS-03', name: '8 × 10 inch', width: 8, height: 10, unit: 'inch', category: 'Medium Portrait', usageCount: 210, status: 'Active' },
-  { id: 'FS-04', name: '8 × 12 inch', width: 8, height: 12, unit: 'inch', category: 'Medium Portrait', usageCount: 320, status: 'Active' },
-  { id: 'FS-05', name: '12 × 18 inch', width: 12, height: 18, unit: 'inch', category: 'Large Gallery', usageCount: 455, status: 'Active' },
-  { id: 'FS-06', name: '16 × 20 inch', width: 16, height: 20, unit: 'inch', category: 'Large Gallery', usageCount: 184, status: 'Active' },
-  { id: 'FS-07', name: '20 × 30 inch', width: 20, height: 30, unit: 'inch', category: 'Exhibition Wall Art', usageCount: 92, status: 'Active' }
-];
-
-const INITIAL_CUSTOMERS = [
+const INITIAL_STORE_REPORTS = [
   {
-    id: 'RA-1001',
-    name: 'Arun Kumar',
+    id: 'LU-1001',
+    storeName: 'Lulu Trivandrum',
+    storeCode: 'LULU-TVM-01',
+    managerName: 'Arjun Menon',
     phone: '7902261255',
     altPhone: '9447123456',
-    address: 'TC 14/201, MG Road, Overbridge',
+    address: 'Akkulam, NH Bypass, Ground Floor Art Zone',
     city: 'Trivandrum',
-    pincode: '695001',
+    pincode: '695029',
+    frameConfigMode: 'same',
     frameSize: '12 × 18 inch',
-    customSize: '',
+    unit: 'inch',
     frameType: 'Wooden Frame',
     material: 'Teak Wood Moulding',
     color: 'Walnut Brown',
     orientation: 'Landscape',
-    quantity: 2,
-    photos: [
-      { id: 'P-101', name: 'Family_Portrait_01.jpg', url: './assets/images/d1.jpeg', size: '3.4 MB' },
-      { id: 'P-102', name: 'Vacation_Beach_02.jpg', url: './assets/images/d2.jpeg', size: '2.8 MB' },
-      { id: 'P-103', name: 'Studio_Group_03.jpg', url: './assets/images/d3.jpeg', size: '4.1 MB' },
-      { id: 'P-104', name: 'Heritage_Home_04.jpg', url: './assets/images/d4.jpeg', size: '3.0 MB' },
-      { id: 'P-105', name: 'Anniversary_05.jpg', url: './assets/images/d5.jpeg', size: '2.9 MB' }
-    ],
-    totalAmount: 4500,
-    advancePaid: 2000,
-    balanceAmount: 2500,
+    stockSupplied: 20,
+    soldQty: 8,
+    balanceStock: 12,
+    totalAmount: 16000,
+    advancePaid: 12000,
+    balanceAmount: 4000,
     paymentStatus: 'Partial',
-    orderStatus: 'In Progress',
-    orderDate: 'Aug 27, 2026',
-    deliveryDate: 'Sep 02, 2026',
-    notes: 'Require anti-glare glass coating and gold fillet inlay.'
+    stockStatus: 'In Stock',
+    reportDate: 'Dec 15, 2026',
+    restockDate: '2026-12-22',
+    notes: 'Weekly sales report received from Lulu Trivandrum counter. 12 frames balance available.'
   },
   {
-    id: 'RA-1002',
-    name: 'Fathima',
+    id: 'LU-1002',
+    storeName: 'Lulu Kochi',
+    storeCode: 'LULU-COK-01',
+    managerName: 'Fathima Nazrin',
     phone: '7902261255',
-    altPhone: '',
-    address: 'Flat 4B, Marine Drive Towers',
+    altPhone: '9847112233',
+    address: 'Edappally Junction, Level 2 Home Decor Wing',
     city: 'Kochi',
-    pincode: '682031',
-    frameSize: '8 × 12 inch',
-    customSize: '',
+    pincode: '682024',
+    frameConfigMode: 'same',
+    frameSize: '16 × 20 inch',
+    unit: 'inch',
     frameType: 'Premium Frame',
     material: 'Gold Filigree Resin',
     color: 'Antique Gold',
     orientation: 'Portrait',
-    quantity: 1,
-    photos: [
-      { id: 'P-106', name: 'Bridal_Portrait.jpg', url: './assets/images/d6.jpeg', size: '5.2 MB' },
-      { id: 'P-107', name: 'Nikah_Ceremony.jpg', url: './assets/images/d7.jpeg', size: '4.8 MB' },
-      { id: 'P-108', name: 'Reception_Couple.jpg', url: './assets/images/d8.jpeg', size: '3.9 MB' }
-    ],
-    totalAmount: 2200,
-    advancePaid: 2200,
+    stockSupplied: 30,
+    soldQty: 22,
+    balanceStock: 8,
+    totalAmount: 44000,
+    advancePaid: 44000,
     balanceAmount: 0,
     paymentStatus: 'Paid',
-    orderStatus: 'Completed',
-    orderDate: 'Aug 26, 2026',
-    deliveryDate: 'Aug 29, 2026',
-    notes: 'Customer requested double velvet passe-partout matting.'
+    stockStatus: 'In Stock',
+    reportDate: 'Dec 14, 2026',
+    restockDate: '2026-12-20',
+    notes: 'High demand on Antique Gold series. Full settlement received.'
   },
   {
-    id: 'RA-1003',
-    name: 'Rahul Raj',
+    id: 'LU-1003',
+    storeName: 'Lulu Kottayam',
+    storeCode: 'LULU-KTM-01',
+    managerName: 'Deepak Varma',
     phone: '7902261255',
-    altPhone: '9847112233',
-    address: 'Near Beach Road, Kadappakada',
-    city: 'Kollam',
-    pincode: '691008',
-    frameSize: '16 × 20 inch',
-    customSize: '',
+    altPhone: '',
+    address: 'Kanjikuzhy, MC Road, First Floor Kiosk',
+    city: 'Kottayam',
+    pincode: '686004',
+    frameConfigMode: 'same',
+    frameSize: '8 × 12 inch',
+    unit: 'inch',
     frameType: 'Classic Frame',
     material: 'Matte Black Aluminum',
     color: 'Sleek Black',
-    orientation: 'Square',
-    quantity: 4,
-    photos: [
-      { id: 'P-109', name: 'Landscape_Monochrome.jpg', url: './assets/images/d9.jpeg', size: '6.1 MB' },
-      { id: 'P-110', name: 'Architecture_Abstract.jpg', url: './assets/images/d10.jpeg', size: '5.4 MB' }
-    ],
-    totalAmount: 12000,
-    advancePaid: 3000,
-    balanceAmount: 9000,
+    orientation: 'Portrait',
+    stockSupplied: 25,
+    soldQty: 21,
+    balanceStock: 4,
+    totalAmount: 25200,
+    advancePaid: 18000,
+    balanceAmount: 7200,
     paymentStatus: 'Partial',
-    orderStatus: 'Pending',
-    orderDate: 'Aug 25, 2026',
-    deliveryDate: 'Sep 05, 2026',
-    notes: 'Wholesale order for gallery installation.'
+    stockStatus: 'Low Stock',
+    reportDate: 'Dec 13, 2026',
+    restockDate: '2026-12-18',
+    notes: 'Only 4 units balance left at Lulu Kottayam. Dispatch next batch soon.'
   },
   {
-    id: 'RA-1004',
-    name: 'Ananya Nair',
+    id: 'LU-1004',
+    storeName: 'Lulu Kozhikode',
+    storeCode: 'LULU-CCJ-01',
+    managerName: 'Ananya Nair',
     phone: '7902261255',
     altPhone: '',
-    address: '12/450, Calicut Beach Avenue',
+    address: 'Mankavu, Mavoor Road Bypass, Atrium Stall',
     city: 'Kozhikode',
-    pincode: '673001',
+    pincode: '673007',
+    frameConfigMode: 'same',
     frameSize: '20 × 30 inch',
-    customSize: '',
+    unit: 'inch',
     frameType: 'Canvas Float',
     material: 'Natural Oak Float Wood',
     color: 'Natural Wood',
     orientation: 'Landscape',
-    quantity: 1,
-    photos: [
-      { id: 'P-111', name: 'Oil_Painting_Scan.jpg', url: './assets/images/d11.jpeg', size: '8.4 MB' },
-      { id: 'P-112', name: 'Artistic_Abstract.jpg', url: './assets/images/d12.jpeg', size: '7.1 MB' }
-    ],
-    totalAmount: 6800,
-    advancePaid: 6800,
+    stockSupplied: 18,
+    soldQty: 15,
+    balanceStock: 3,
+    totalAmount: 37500,
+    advancePaid: 37500,
     balanceAmount: 0,
     paymentStatus: 'Paid',
-    orderStatus: 'Completed',
-    orderDate: 'Aug 24, 2026',
-    deliveryDate: 'Aug 27, 2026',
-    notes: 'Framing job completed successfully.'
+    stockStatus: 'Low Stock',
+    reportDate: 'Dec 12, 2026',
+    restockDate: '2026-12-17',
+    notes: 'Strong weekend sales in Kozhikode. 3 frames balance remaining.'
   },
   {
-    id: 'RA-1005',
-    name: 'Deepak Varma',
+    id: 'LU-1005',
+    storeName: 'Lulu Trivandrum',
+    storeCode: 'LULU-TVM-02',
+    managerName: 'Arjun Menon',
     phone: '7902261255',
     altPhone: '',
-    address: 'Baker Junction, Kanjikuzhy',
-    city: 'Kottayam',
-    pincode: '686004',
+    address: 'Akkulam, NH Bypass, Level 1 Gallery Counter',
+    city: 'Trivandrum',
+    pincode: '695029',
+    frameConfigMode: 'same',
     frameSize: '8 × 10 inch',
-    customSize: '',
+    unit: 'inch',
     frameType: 'Box Frame',
     material: 'Acrylic Deep Shadow Box',
     color: 'White Satin',
-    orientation: 'Portrait',
-    quantity: 3,
-    photos: [
-      { id: 'P-113', name: 'Baby_Memories.jpg', url: './assets/images/d1.jpeg', size: '2.5 MB' }
-    ],
-    totalAmount: 3600,
-    advancePaid: 0,
-    balanceAmount: 3600,
-    paymentStatus: 'Unpaid',
-    orderStatus: 'Cancelled',
-    orderDate: 'Aug 23, 2026',
-    deliveryDate: 'N/A',
-    notes: 'Order cancelled by customer due to size re-selection.'
+    orientation: 'Square',
+    stockSupplied: 15,
+    soldQty: 15,
+    balanceStock: 0,
+    totalAmount: 18000,
+    advancePaid: 10000,
+    balanceAmount: 8000,
+    paymentStatus: 'Partial',
+    stockStatus: 'Restock Needed',
+    reportDate: 'Dec 10, 2026',
+    restockDate: '2026-12-16',
+    notes: 'All 15 shadow box frames sold out. Balance is 0 — urgent restock needed.'
   },
   {
-    id: 'RA-0995',
-    name: 'Suresh Nair',
-    phone: '9847011223',
+    id: 'LU-1006',
+    storeName: 'Lulu Kochi',
+    storeCode: 'LULU-COK-02',
+    managerName: 'Fathima Nazrin',
+    phone: '7902261255',
     altPhone: '',
-    address: 'Vazhuthacaud Junction',
-    city: 'Trivandrum',
-    pincode: '695014',
+    address: 'Edappally Junction, Gift & Art Pavilion',
+    city: 'Kochi',
+    pincode: '682024',
+    frameConfigMode: 'same',
     frameSize: '12 × 18 inch',
-    customSize: '',
+    unit: 'inch',
     frameType: 'Wooden Frame',
     material: 'Teak Wood Moulding',
-    color: 'Dark Teak',
+    color: 'Walnut Brown',
     orientation: 'Landscape',
-    quantity: 2,
-    photos: [],
-    totalAmount: 5400,
-    advancePaid: 5400,
+    stockSupplied: 24,
+    soldQty: 12,
+    balanceStock: 12,
+    totalAmount: 21600,
+    advancePaid: 21600,
     balanceAmount: 0,
     paymentStatus: 'Paid',
-    orderStatus: 'Completed',
-    orderDate: 'Jul 10, 2026',
-    deliveryDate: 'Jul 15, 2026',
-    isArchived7Days: true,
-    notes: 'Completed 7+ days ago. Auto-archived from active customer list, retained in Reports.'
-  },
-  {
-    id: 'RA-0988',
-    name: 'Vinod Kumar',
-    phone: '9895233445',
-    altPhone: '',
-    address: 'Kowdiar Avenue',
-    city: 'Trivandrum',
-    pincode: '695003',
-    frameSize: '8 × 12 inch',
-    customSize: '',
-    frameType: 'Classic Frame',
-    material: 'Matte Black Aluminum',
-    color: 'Sleek Black',
-    orientation: 'Portrait',
-    quantity: 2,
-    photos: [],
-    totalAmount: 4000,
-    advancePaid: 4000,
-    balanceAmount: 0,
-    paymentStatus: 'Paid',
-    orderStatus: 'Completed',
-    orderDate: 'Jun 12, 2026',
-    deliveryDate: 'Jun 20, 2026',
-    isArchived7Days: true,
-    notes: 'Completed 7+ days ago. Auto-archived from active customer list, retained in Reports.'
+    stockStatus: 'In Stock',
+    reportDate: 'Dec 09, 2026',
+    restockDate: '2026-12-24',
+    notes: 'Half batch sold, 12 frames balance in store inventory.'
   }
 ];
 
@@ -225,46 +191,8 @@ class StorageManager {
   }
 
   init() {
-    if (!localStorage.getItem(STORAGE_KEYS.CUSTOMERS)) {
-      localStorage.setItem(STORAGE_KEYS.CUSTOMERS, JSON.stringify(INITIAL_CUSTOMERS));
-    } else {
-      // Migration helper: replace old dummy test numbers (9876543210) with real customer test phone 7902261255
-      try {
-        let currentCust = JSON.parse(localStorage.getItem(STORAGE_KEYS.CUSTOMERS)) || [];
-        let updated = false;
-        let pCount = 0;
-        currentCust = currentCust.map(c => {
-          let itemUpdated = false;
-          if (c.phone && (c.phone.includes('98765') || c.phone.length < 10)) {
-            c.phone = '7902261255';
-            itemUpdated = true;
-          }
-          if (c.photos && Array.isArray(c.photos)) {
-            c.photos = c.photos.map(p => {
-              if (p.url && (p.url.includes('sample_frame_1') || p.url.includes('sample_frame_2'))) {
-                itemUpdated = true;
-                const dNum = (pCount % 12) + 1;
-                pCount++;
-                return { ...p, url: `./assets/images/d${dNum}.jpeg` };
-              }
-              if (p.url && p.url.includes('d') && p.url.includes('.jpeg')) {
-                pCount++;
-              }
-              return p;
-            });
-          }
-          if (itemUpdated) updated = true;
-          return c;
-        });
-        if (updated) {
-          localStorage.setItem(STORAGE_KEYS.CUSTOMERS, JSON.stringify(currentCust));
-        }
-      } catch (e) {
-        console.error('Migration error:', e);
-      }
-    }
-    if (!localStorage.getItem(STORAGE_KEYS.FRAME_SIZES)) {
-      localStorage.setItem(STORAGE_KEYS.FRAME_SIZES, JSON.stringify(INITIAL_FRAME_SIZES));
+    if (!localStorage.getItem(STORAGE_KEYS.STORES)) {
+      localStorage.setItem(STORAGE_KEYS.STORES, JSON.stringify(INITIAL_STORE_REPORTS));
     }
     if (!localStorage.getItem(STORAGE_KEYS.AUTH)) {
       localStorage.setItem(STORAGE_KEYS.AUTH, JSON.stringify({ isLoggedIn: false, user: 'Admin' }));
@@ -313,145 +241,221 @@ class StorageManager {
     });
   }
 
-  // --- Customers CRUD ---
-  getCustomers() {
+  // --- Store Reports CRUD ---
+  getStoreReports() {
     try {
-      return JSON.parse(localStorage.getItem(STORAGE_KEYS.CUSTOMERS)) || [];
+      return JSON.parse(localStorage.getItem(STORAGE_KEYS.STORES)) || [];
     } catch (e) {
-      console.error('Error loading customers from localStorage', e);
-      return INITIAL_CUSTOMERS;
+      console.error('Error loading store reports from localStorage', e);
+      return INITIAL_STORE_REPORTS;
     }
   }
 
-  getCustomerById(id) {
-    const customers = this.getCustomers();
-    return customers.find(c => c.id === id);
-  }
-
-  saveCustomer(customerData) {
-    const customers = this.getCustomers();
-    const existingIndex = customers.findIndex(c => c.id === customerData.id);
+  saveStoreReport(reportData) {
+    const reports = this.getStoreReports();
+    const existingIndex = reports.findIndex(r => r.id === reportData.id);
 
     if (existingIndex >= 0) {
-      customers[existingIndex] = { ...customers[existingIndex], ...customerData };
+      reports[existingIndex] = { ...reports[existingIndex], ...reportData };
     } else {
-      // Auto generate ID if missing
-      if (!customerData.id) {
-        const lastIdNum = customers.reduce((max, c) => {
-          const num = parseInt(c.id.replace('RA-', ''), 10);
-          return num > max ? num : max;
+      if (!reportData.id) {
+        const lastIdNum = reports.reduce((max, r) => {
+          const num = parseInt(String(r.id || '').replace('LU-', ''), 10);
+          return !isNaN(num) && num > max ? num : max;
         }, 1000);
-        customerData.id = `RA-${lastIdNum + 1}`;
+        reportData.id = `LU-${lastIdNum + 1}`;
       }
-      customers.unshift(customerData);
+      reports.unshift(reportData);
     }
 
     try {
-      localStorage.setItem(STORAGE_KEYS.CUSTOMERS, JSON.stringify(customers));
+      localStorage.setItem(STORAGE_KEYS.STORES, JSON.stringify(reports));
     } catch (e) {
-      console.warn('LocalStorage save failed, attempting fallback payload compression...', e);
-      const fallbackCustomers = customers.map(c => ({
-        ...c,
-        photos: (c.photos || []).map(p => ({
-          ...p,
-          url: p.url && p.url.length > 300000 ? './assets/images/d1.jpeg' : p.url
-        }))
-      }));
-      try {
-        localStorage.setItem(STORAGE_KEYS.CUSTOMERS, JSON.stringify(fallbackCustomers));
-      } catch (e2) {
-        console.error('Critical localStorage quota error:', e2);
-      }
+      console.error('LocalStorage save failed:', e);
     }
-    return customerData;
+    return reportData;
   }
 
-  deleteCustomer(id) {
-    let customers = this.getCustomers();
-    customers = customers.filter(c => c.id !== id);
-    localStorage.setItem(STORAGE_KEYS.CUSTOMERS, JSON.stringify(customers));
+  deleteStoreReport(id) {
+    const reports = this.getStoreReports().filter(r => r.id !== id);
+    localStorage.setItem(STORAGE_KEYS.STORES, JSON.stringify(reports));
     return true;
   }
 
-  // --- Frame Sizes CRUD ---
-  getFrameSizes() {
-    try {
-      return JSON.parse(localStorage.getItem(STORAGE_KEYS.FRAME_SIZES)) || [];
-    } catch (e) {
-      return INITIAL_FRAME_SIZES;
-    }
-  }
-
-  saveFrameSize(sizeData) {
-    const sizes = this.getFrameSizes();
-    const existingIndex = sizes.findIndex(s => s.id === sizeData.id);
-
-    if (existingIndex >= 0) {
-      sizes[existingIndex] = { ...sizes[existingIndex], ...sizeData };
-    } else {
-      if (!sizeData.id) {
-        sizeData.id = `FS-${String(sizes.length + 1).padStart(2, '0')}`;
-      }
-      sizes.push(sizeData);
-    }
-    localStorage.setItem(STORAGE_KEYS.FRAME_SIZES, JSON.stringify(sizes));
-    return sizeData;
-  }
-
-  deleteFrameSize(id) {
-    let sizes = this.getFrameSizes();
-    sizes = sizes.filter(s => s.id !== id);
-    localStorage.setItem(STORAGE_KEYS.FRAME_SIZES, JSON.stringify(sizes));
+  deleteStoreByName(storeName) {
+    const reports = this.getStoreReports().filter(r => r.storeName !== storeName);
+    localStorage.setItem(STORAGE_KEYS.STORES, JSON.stringify(reports));
     return true;
   }
 
-  // --- Photo Collection Extractor ---
-  getAllPhotos() {
-    const customers = this.getCustomers();
-    const allPhotos = [];
-    customers.forEach(cust => {
-      if (cust.photos && Array.isArray(cust.photos)) {
-        cust.photos.forEach(photo => {
-          allPhotos.push({
-            ...photo,
-            customerId: cust.id,
-            customerName: cust.name,
-            orderDate: cust.orderDate,
-            orderStatus: cust.orderStatus,
-            frameSize: photo.frameSize || cust.frameSize || '12 × 18 inch',
-            frameType: photo.frameType || cust.frameType || 'Wooden Frame',
-            material: photo.material || cust.material || 'Teak Wood Moulding',
-            color: photo.color || cust.color || 'Walnut Brown',
-            orientation: photo.orientation || cust.orientation || 'Landscape',
-            quantity: photo.quantity || 1,
-            notes: photo.notes || cust.notes || ''
-          });
+  // --- Store Summaries & Dashboard Analytics ---
+  getStoreLogo(storeName) {
+    const reports = this.getStoreReports();
+    const match = reports.find(r => r.storeName === storeName && r.storeLogo);
+    return match ? match.storeLogo : 'assets/images/lulu_logo.png';
+  }
+
+  getStoreSummaries() {
+    const reports = this.getStoreReports();
+    const map = new Map();
+
+    // Ensure key Kerala Lulu Malls appear consistently first if present
+    const preferredOrder = ['Lulu Trivandrum', 'Lulu Kottayam', 'Lulu Kochi', 'Lulu Kozhikode'];
+    preferredOrder.forEach(name => {
+      map.set(name, {
+        storeName: name,
+        city: name.replace('Lulu ', ''),
+        storeLogo: 'assets/images/lulu_logo.png',
+        totalStock: 0,
+        totalSold: 0,
+        totalBalance: 0,
+        totalSales: 0,
+        reportCount: 0
+      });
+    });
+
+    reports.forEach(r => {
+      const key = (r.storeName || 'Other Lulu Store').trim();
+      if (!map.has(key)) {
+        map.set(key, {
+          storeName: key,
+          city: r.city || key.replace(/^Lulu\s+/i, ''),
+          storeLogo: r.storeLogo || 'assets/images/lulu_logo.png',
+          totalStock: 0,
+          totalSold: 0,
+          totalBalance: 0,
+          totalSales: 0,
+          reportCount: 0
         });
       }
+      const entry = map.get(key);
+      entry.totalStock += Number(r.stockSupplied) || 0;
+      entry.totalSold += Number(r.soldQty) || 0;
+      entry.totalBalance += Number(r.balanceStock) || 0;
+      entry.totalSales += Number(r.totalAmount) || 0;
+      entry.reportCount += 1;
+      if (r.city) entry.city = r.city;
+      if (r.storeLogo && r.storeLogo !== 'assets/images/lulu_logo.png') {
+        entry.storeLogo = r.storeLogo;
+      }
     });
-    return allPhotos;
+
+    return Array.from(map.values()).filter(s => s.reportCount > 0);
   }
 
-  // --- Dashboard Metrics helper ---
   getDashboardStats() {
-    const customers = this.getCustomers();
-    const totalCustomers = customers.length;
-    const totalOrders = customers.length; // 1 main frame order per customer record
-    const inProgress = customers.filter(c => c.orderStatus === 'In Progress').length;
-    const completed = customers.filter(c => c.orderStatus === 'Completed').length;
-    const pending = customers.filter(c => c.orderStatus === 'Pending').length;
-    const totalRevenue = customers.reduce((sum, c) => sum + (Number(c.totalAmount) || 0), 0);
-    const totalAdvance = customers.reduce((sum, c) => sum + (Number(c.advancePaid) || 0), 0);
+    const reports = this.getStoreReports();
+    const storeSummaries = this.getStoreSummaries();
+    const totalReports = reports.length;
+    const totalStock = reports.reduce((sum, r) => sum + (Number(r.stockSupplied) || 0), 0);
+    const totalSold = reports.reduce((sum, r) => sum + (Number(r.soldQty) || 0), 0);
+    const totalBalance = reports.reduce((sum, r) => sum + (Number(r.balanceStock) || 0), 0);
+    const totalRevenue = reports.reduce((sum, r) => sum + (Number(r.totalAmount) || 0), 0);
+    const lowStockCount = reports.filter(r => r.stockStatus === 'Low Stock' || r.stockStatus === 'Restock Needed' || (Number(r.balanceStock) || 0) <= 5).length;
 
     return {
-      totalCustomers,
-      totalOrders,
-      inProgress,
-      completed,
-      pending,
+      totalReports,
+      totalStock,
+      totalSold,
+      totalBalance,
       totalRevenue,
-      totalAdvance,
-      todayOrders: 2
+      lowStockCount,
+      storeSummaries
+    };
+  }
+
+  getStoreDetailInsights(storeName) {
+    const reports = this.getStoreReports().filter(r => r.storeName === storeName);
+    const totalStock = reports.reduce((s, r) => s + (Number(r.stockSupplied) || 0), 0);
+    const totalSold = reports.reduce((s, r) => s + (Number(r.soldQty) || 0), 0);
+    const totalBalance = reports.reduce((s, r) => s + (Number(r.balanceStock) || 0), 0);
+    const totalSales = reports.reduce((s, r) => s + (Number(r.totalAmount) || 0), 0);
+    const totalPending = reports.reduce((s, r) => s + (Number(r.balanceAmount) || 0), 0);
+    const sellPct = totalStock > 0 ? Math.min(100, Math.round((totalSold / totalStock) * 100)) : 0;
+
+    const defaultProducts = {
+      'Lulu Trivandrum': [
+        { code: '2011873', name: 'HW P/Frame Raigonart K/Mat 20*30', sentQty: 20, soldQty: 17, rate: 991.50 },
+        { code: '2428215', name: 'HW P/Frame Raigonart 12*24 KCR', sentQty: 10, soldQty: 10, rate: 760.00 },
+        { code: '1912352', name: 'HW P/Frame Raigonart 20 X 30', sentQty: 12, soldQty: 8, rate: 1541.00 },
+        { code: '2865448', name: 'HWP/FrameRaigon18*12Leather', sentQty: 18, soldQty: 9, rate: 949.55 },
+        { code: '1912355', name: 'HW P/Frame RJ 12 X 24', sentQty: 15, soldQty: 4, rate: 828.03 }
+      ],
+      'Lulu Kottayam': [
+        { code: '1912355', name: 'HW P/Frame RJ 12 X 24', sentQty: 12, soldQty: 11, rate: 828.03 },
+        { code: '2865448', name: 'HWP/FrameRaigon18*12Leather', sentQty: 8, soldQty: 7, rate: 949.55 },
+        { code: '2011873', name: 'HW P/Frame Raigonart K/Mat 20*30', sentQty: 6, soldQty: 4, rate: 991.50 },
+        { code: '2428215', name: 'HW P/Frame Raigonart 12*24 KCR', sentQty: 5, soldQty: 2, rate: 760.00 }
+      ],
+      'Lulu Kochi': [
+        { code: '1912352', name: 'HW P/Frame Raigonart 20 X 30', sentQty: 20, soldQty: 16, rate: 1541.00 },
+        { code: '2011873', name: 'HW P/Frame Raigonart K/Mat 20*30', sentQty: 18, soldQty: 14, rate: 991.50 },
+        { code: '1912355', name: 'HW P/Frame RJ 12 X 24', sentQty: 12, soldQty: 7, rate: 828.03 },
+        { code: '2865448', name: 'HWP/FrameRaigon18*12Leather', sentQty: 16, soldQty: 5, rate: 949.55 }
+      ],
+      'Lulu Kozhikode': [
+        { code: '2865448', name: 'HWP/FrameRaigon18*12Leather', sentQty: 10, soldQty: 9, rate: 949.55 },
+        { code: '2011873', name: 'HW P/Frame Raigonart K/Mat 20*30', sentQty: 5, soldQty: 4, rate: 991.50 },
+        { code: '2428215', name: 'HW P/Frame Raigonart 12*24 KCR', sentQty: 3, soldQty: 2, rate: 760.00 }
+      ]
+    };
+
+    let items = [];
+    if (window.RaigonCompare) {
+      const compState = window.RaigonCompare.getStoreState(storeName);
+      if (compState && (compState.pdfItems.length > 0 || compState.excelItems.length > 0)) {
+        items = window.RaigonCompare.buildComparison(storeName).rows.map(r => ({
+          code: r.code,
+          name: r.name,
+          sentQty: r.sentQty,
+          soldQty: r.soldQty,
+          rate: r.rate || 0
+        }));
+      }
+    }
+
+    if (items.length === 0 && defaultProducts[storeName]) {
+      items = defaultProducts[storeName];
+    }
+
+    if (items.length === 0 && reports.length > 0) {
+      items = reports.map(r => ({
+        code: r.id,
+        name: r.frameSize ? `${r.frameSize} ${r.frameType || 'Frame'}` : `${r.storeName} Frame Batch`,
+        sentQty: Number(r.stockSupplied) || 0,
+        soldQty: Number(r.soldQty) || 0,
+        rate: 0
+      }));
+    }
+
+    const enriched = items.map(it => {
+      const sent = Number(it.sentQty) || 0;
+      const sold = Number(it.soldQty) || 0;
+      const bal = Math.max(0, sent - sold);
+      const pct = sent > 0 ? Math.min(100, Math.round((sold / sent) * 100)) : 0;
+      return { ...it, sentQty: sent, soldQty: sold, balance: bal, sellPct: pct };
+    });
+
+    const sortedHigh = enriched.slice().sort((a, b) => b.sellPct - a.sellPct || b.soldQty - a.soldQty);
+    const highDemand = sortedHigh.slice(0, Math.min(2, sortedHigh.length));
+
+    const sortedLow = enriched.slice().sort((a, b) => a.sellPct - b.sellPct || a.soldQty - b.soldQty);
+    const highCodes = new Set(highDemand.map(h => h.code));
+    const lowDemandPool = sortedLow.filter(l => !highCodes.has(l.code));
+    const lowDemand = (lowDemandPool.length > 0 ? lowDemandPool : sortedLow).slice(0, 2);
+
+    return {
+      storeName,
+      city: reports[0]?.city || storeName.replace(/^Lulu\s+/i, ''),
+      manager: reports[0]?.managerName || 'Store Team',
+      totalStock,
+      totalSold,
+      totalBalance,
+      totalSales,
+      totalPending,
+      sellPct,
+      highDemand,
+      lowDemand
     };
   }
 
@@ -470,15 +474,11 @@ class StorageManager {
 
   // --- Brand Logo ---
   getCustomLogo() {
-    return localStorage.getItem(STORAGE_KEYS.LOGO) || 'assets/images/img2.png';
-  }
-
-  setCustomLogo(logoDataUrl) {
-    localStorage.setItem(STORAGE_KEYS.LOGO, logoDataUrl);
-  }
-
-  removeCustomLogo() {
-    localStorage.removeItem(STORAGE_KEYS.LOGO);
+    const saved = localStorage.getItem(STORAGE_KEYS.LOGO);
+    if (!saved || saved.includes('img2.png') || saved.includes('raigon_logo.svg')) {
+      return 'assets/images/raigon_brand_clean.png?v=1';
+    }
+    return saved;
   }
 }
 
