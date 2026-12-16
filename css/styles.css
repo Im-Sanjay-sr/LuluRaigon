@@ -815,7 +815,7 @@ tr:hover .badge {
 .notification-dropdown-popover {
   width: 410px;
   max-width: calc(100vw - 32px);
-  background-color: var(--bg-surface);
+  background-color: var(--bg-surface-solid);
   border: 1px solid var(--border-color);
   border-radius: 20px;
   box-shadow: 0 24px 60px -12px rgba(15, 23, 42, 0.24), 0 8px 24px rgba(15, 23, 42, 0.08);
@@ -827,7 +827,7 @@ tr:hover .badge {
 .notif-header {
   padding: 16px 20px 12px 20px;
   border-bottom: 1px solid var(--border-subtle);
-  background-color: var(--bg-surface);
+  background-color: var(--bg-surface-solid);
 }
 
 .notif-clear-btn {
@@ -1840,7 +1840,7 @@ thead tr th {
 }
 
 .modal-card {
-  background-color: var(--bg-surface);
+  background-color: var(--bg-surface-solid);
   border-radius: 22px;
   box-shadow: 0 28px 70px -12px rgba(9, 11, 16, 0.34), 0 12px 30px rgba(15, 23, 42, 0.1);
   border: 1px solid var(--border-color);
@@ -1872,7 +1872,7 @@ thead tr th {
   align-items: center;
   justify-content: space-between;
   flex-shrink: 0;
-  background-color: var(--bg-surface);
+  background-color: var(--bg-surface-solid);
 }
 
 .modal-title {
@@ -2167,7 +2167,7 @@ select.status-select-badge[data-vuexy-select2-init="true"] {
 }
 
 .vuexy-select2-arrow {
-  color: #000000;
+  color: var(--text-primary);
   font-size: 12px;
   transition: transform 0.2s ease;
   margin-left: 8px;
@@ -2184,7 +2184,7 @@ select.status-select-badge[data-vuexy-select2-init="true"] {
 /* Floating Portal Dropdown Popover Menu (Appended to document.body) */
 .vuexy-select2-dropdown {
   position: fixed;
-  background-color: var(--bg-surface);
+  background-color: var(--bg-surface-solid);
   border: 1px solid var(--border-color);
   border-radius: 14px;
   box-shadow: 0 18px 42px -8px rgba(15, 23, 42, 0.2);
@@ -2228,8 +2228,8 @@ select.status-select-badge[data-vuexy-select2-init="true"] {
 }
 
 .vuexy-select2-option:hover {
-  background-color: rgba(212, 191, 138, 0.14);
-  color: #000000;
+  background-color: rgba(248, 206, 82, 0.16);
+  color: var(--text-primary);
 }
 
 /* Selected Vuexy Item (Soft Gold background & Black text) */
